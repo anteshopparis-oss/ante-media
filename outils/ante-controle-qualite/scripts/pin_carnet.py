@@ -63,4 +63,4 @@ def pin(codes, title, sub, out):
     L = Image.open(os.path.join(A_DIR, 'logo_ante.png')).convert('L'); A = ImageOps.invert(L); A = A.crop(A.point(lambda v: 255 if v > 40 else 0).getbbox())
     lw = 130; lh = int(A.height * lw / A.width); am = A.resize((lw, lh), Image.LANCZOS)
     im.paste(Image.new('RGB', (lw, lh), INK), (W//2 - lw//2, 1448 - lh), am)
-    im.save(out, 'JPEG', quality=92, optimize=True, progressive=True, subsampling=0)
+    im.save(out, 'JPEG', quality=95, optimize=True, progressive=True, subsampling=0)

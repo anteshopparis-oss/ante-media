@@ -191,7 +191,7 @@ def check_etsy(h, rows, err, warn, info):
         if any(r.get(f'image_{k}') for k in range(1, 21)) and r.get('action') == 'partial_update' and r.get('overwrite_images', '').upper() == 'TRUE':
             err.append(f'L{i} {cle} : overwrite_images=TRUE sur une mise à jour de texte')
         if 'description' in r and r['description']:
-            d = r['description']
+            d = html.unescape(r['description'])
             for rub in ("L'ŒUVRE", 'DIMENSIONS', 'ENTRETIEN', 'LIVRAISON ET RETOURS'):
                 if rub not in d: warn.append(f'L{i} {cle} : rubrique « {rub} » absente du bas de fiche')
     for t, ls in titres.items():

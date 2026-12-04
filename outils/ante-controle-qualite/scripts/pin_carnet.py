@@ -44,16 +44,16 @@ def banner(codes, out):
 def pin(codes, title, sub, out):
     W, H = 1000, 1500
     im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
-    lab = font('Assistant[wght].ttf', 24, 600); lt = ' '.join("LE CARNET D'ANTÉ PARIS")
+    lab = font('Assistant-variable.ttf', 24, 600); lt = ' '.join("LE CARNET D'ANTÉ PARIS")
     tw = d.textlength(lt, font=lab); d.text((W/2 - tw/2, 74), lt, font=lab, fill=GOLD)
     star(d, W/2 - tw/2 - 26, 88, 10, GOLD); star(d, W/2 + tw/2 + 26, 88, 10, GOLD)
     size = 76
     while True:
-        tf = font('Assistant[wght].ttf', size, 300)
+        tf = font('Assistant-variable.ttf', size, 300)
         if d.textlength(title, font=tf) <= 880 or size <= 54: break
         size -= 2
     d.text((W/2 - d.textlength(title, font=tf)/2, 118), title, font=tf, fill=INK)
-    sf = font('Assistant[wght].ttf', 34, 300)
+    sf = font('Assistant-variable.ttf', 34, 300)
     d.text((W/2 - d.textlength(sub, font=sf)/2, 214), sub, font=sf, fill=GREY)
     ph, m = tile(codes[0], 600, 14); im.paste(ph, (200, 290), m)
     ph, m = tile(codes[1], 430, 14); im.paste(ph, (62, 906), m)

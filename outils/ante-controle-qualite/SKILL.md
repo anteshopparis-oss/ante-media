@@ -94,7 +94,11 @@ Les scripts ne voient pas tout. Avant de livrer, vérifier aussi :
 30. Jamais « retours offerts » sur Etsy. Rubriques du bas de fiche : L'ŒUVRE, DIMENSIONS, ENTRETIEN, LIVRAISON ET RETOURS.
 31. **Ne pas gaspiller de crédits** Shop Uploader (pas de tests inutiles). Nouvelle fiche : Fred la crée à la main, puis on la complète par import.
 32. Claude ne modifie jamais Etsy par le navigateur. Un article vendu reste « Épuisé » deux semaines et n'est pas renouvelé.
-33. **L'export Shop Uploader ne contient pas les fiches inactives** : le signaler et prévoir leur correction à leur remise en ligne.
+33. **Export Shop Uploader** : filtrer tous les états (Active, Draft, Inactive, Sold out, Expired) pour avoir tout le catalogue.
+33 bis. **Fichier d'import** : en-têtes de l'export complets, mais seules les colonnes à changer remplies (listing_id, action, category, shop_section_id, title, description, tag_1 à 13, shipping_profile_id). who_made, is_supply, is_made_to_order, year_made, is_vintage, when_made, sku, photos et vidéo **vides** (4/12 : un fichier de 16 lignes recopiait l'export, refusé avant import). Une fiche test d'abord, puis le reste. Contrôle : `scripts/check_etsy.py FICHIER --import` à 0 erreur.
+33 ter. **Audit complet du catalogue** : `scripts/check_etsy.py export.xlsx` (guide `claude/guide-fiches-etsy-pour-claude.md` : jargon, Finition et Entretien par famille, lignes lampe, formule et tags Vienne, poids, quantité, profil). Un poids « emballé » n'est pas le poids : reprendre celui de la fiche Shopify.
+33 quater. **Style bronze de Vienne sur Etsy** : seulement les pièces taguées « style bronze de Vienne » sur Shopify ; titre « Sujet, bronze peint à froid, style bronze de Vienne, …, H. xx cm », tags bronze de vienne, bronze viennois, bronze peint à froid. Un bronze simplement peint (Napoléon, motard, danseuse Art déco) n'en est pas : ligne Finition des grands bronziers ou des bronzes de Vienne, entretien au pinceau.
+33 quinquies. **Textes des photos** : on ne peut les changer par import qu'en renvoyant toutes les photos (10 au maximum : une fiche de 13 photos en perdrait 3). On les corrige donc à la main. « Pas d'occasion » ne concerne que Figurines (130), pas Glass Sculptures & Figurines.
 
 ### Pinterest
 34. **Vrai logo anté.** sur les épingles Carnet et Événement (fichier `assets/logo_ante.png`), **jamais le mot tapé dans une police** (4/12 : 4 épingles refaites). Les épingles Produit n'ont pas de logo.
@@ -135,6 +139,7 @@ Colonnes du fichier d'import : Title, Media URL, Pinterest board, Thumbnail, Des
 ## 6. Outils de cette compétence
 
 - `scripts/check_texte.py` : vocabulaire, tournures, SEO, structure Shopify, Shop Uploader et Pinterest, HTML.
+- `scripts/check_etsy.py` : audit Etsy complet selon le guide (export ou fichier d'import avec `--import`).
 - `scripts/check_visuel.py` : format, vrai logo, qualité JPEG.
 - `scripts/pin_carnet.py` : bannières d'article (3000×600) et épingles Carnet (1000×1500) avec le vrai logo.
 - `assets/logo_ante.png` : logo officiel. `assets/Assistant-variable.ttf` : police des épingles.

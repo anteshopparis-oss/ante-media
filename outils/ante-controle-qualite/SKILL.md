@@ -27,7 +27,7 @@ Lancer les scripts sur **le fichier final exact** envoyé à Fred, jamais sur un
 - fichiers texte (CSV Shopify, fichier Shop Uploader `.xlsx` ou `.csv`, CSV Pinterest, HTML d'article, texte de post) :
   `python3 scripts/check_texte.py FICHIER` (ajouter `--etsy` pour un texte destiné à Etsy) ;
 - visuels :
-  `python3 scripts/check_visuel.py pin-carnet|pin-evenement|pin-produit|ig|fb FICHIER(S)`.
+  `python3 scripts/check_visuel.py pin-carnet|pin-evenement|pin-produit|ig|ig-typo|ig-photo|fb FICHIER(S)` (ig = visuel texte, logo en haut à droite ; ig-typo = visuel du dimanche, logo en bas ; ig-photo = photo de carrousel).
 
 Règles :
 - Résultat « BLOQUANT » : corriger, puis relancer. On ne livre jamais un fichier bloquant.

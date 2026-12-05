@@ -28,7 +28,7 @@ MOTS_INTERDITS = [
     # formules « qui font IA » (règle du 23/11)
     'véritable invitation', 'témoigne', 'élégance intemporelle', 'un must', 'incontournable',
     # expressions qui se traduisent mal (grille point 78)
-    'tout trouvé', 'vise juste', 'donne de la voix', "jeter l'ancre", 'peps', 'faire fondre',
+    'tout trouvé', 'toute trouvée', 'vise juste', 'donne de la voix', "jeter l'ancre", 'peps', 'faire fondre',
 ]
 TOURNURES_INTERDITES = [
     (r'style Vienne\b', '« style Vienne » interdit : écrire « style bronze de Vienne »'),

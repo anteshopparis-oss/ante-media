@@ -2,7 +2,7 @@
 """Contrôle des visuels Anté Paris (épingles Pinterest, posts Instagram et Facebook).
 
 Usage : python3 check_visuel.py TYPE FICHIER [FICHIER ...]
-TYPE : pin-carnet | pin-evenement | pin-produit | ig | fb
+TYPE : pin-carnet | pin-evenement | pin-produit | ig | ig-typo | ig-photo | fb
 Vérifie : dimensions, présence du VRAI logo anté. (comparaison avec assets/logo_ante.png),
 absence de logo sur les épingles produit, JPEG 4:4:4 qualité haute pour les visuels avec texte.
 Code de sortie 1 si une erreur bloquante.
@@ -13,9 +13,11 @@ from PIL import Image, ImageOps
 
 D = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(D, '..', 'assets', 'logo_ante.png')
-TAILLES = {'pin-carnet': (1000, 1500), 'pin-evenement': (1000, 1500), 'ig': (1080, 1350), 'fb': (1080, 1080)}
+TAILLES = {'pin-carnet': (1000, 1500), 'pin-evenement': (1000, 1500), 'ig': (1080, 1350), 'ig-typo': (1080, 1350), 'ig-photo': (1080, 1350), 'fb': (1080, 1080)}
 # zone où le logo doit se trouver (fractions x0, y0, x1, y1)
-ZONES = {'pin-carnet': (0.3, 0.9, 0.7, 1.0), 'pin-evenement': (0.6, 0.0, 1.0, 0.15), 'ig': (0.6, 0.0, 1.0, 0.15)}
+ZONES = {'pin-carnet': (0.3, 0.9, 0.7, 1.0), 'pin-evenement': (0.6, 0.0, 1.0, 0.15), 'ig': (0.6, 0.0, 1.0, 0.10), 'ig-typo': (0.6, 0.88, 1.0, 1.0)}
+# 05/12/2026 : zone ig ramenée à 10 % de hauteur (le grand mot entrait dans la zone et faussait le score) ;
+# ig-typo = visuel typographique du dimanche, logo en bas à droite ; ig-photo = photo de carrousel, sans logo
 
 def gabarit():
     a = ImageOps.invert(Image.open(LOGO).convert('L'))

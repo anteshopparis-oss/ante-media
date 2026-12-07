@@ -221,7 +221,9 @@ def check_pinterest(h, rows, err, warn, info):
         if board not in TABLEAUX:
             warn.append(f'L{i} : tableau « {board} » inconnu (vérifier le nom exact sur Pinterest)')
         if 'carnet' in nom:
-            evenement = re.search(r'no[eë]l|black|cadeau|f[eê]te', (r.get('Title', '') + nom).lower())
+            txt = (r.get('Title', '') + nom).lower()
+            # Noces et mariage (7/12/2026) : sujet intemporel, même si le titre dit « cadeau »
+            evenement = re.search(r'no[eë]l|black|cadeau|f[eê]te', txt) and not re.search(r'noces|mariage', txt)
             attendu = 'Idées cadeaux de Noël' if evenement else 'Intérieurs & Inspiration'
             if board != attendu:
                 err.append(f'L{i} : épingle Carnet dans « {board} », attendu « {attendu} »')
